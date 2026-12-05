@@ -7,6 +7,6 @@ public class Constante{
     public static double nectarSTOP= 0.29
                         ,nectarALLOW= 0.09;
 
-    public static double TAKE=0
-                        ,PUSH=0.58;
+    public static double TAKE=0.35
+                        ,PUSH=0.85;
 }

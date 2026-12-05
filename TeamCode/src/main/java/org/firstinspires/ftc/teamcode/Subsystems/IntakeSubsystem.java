@@ -29,12 +29,17 @@ public class IntakeSubsystem extends SubsystemBase{
 
     public void take(){
         mIntake.set(1);
-        mIntake2.set(1);
+//        mIntake2.set(1);
     }
 
     public void stopIntake(){
         mIntake.set(0);
-        mIntake2.set(0);
+//        mIntake2.set(0);
+    }
+
+    public void spit(){
+        mIntake.set(-1);
+//        mIntake2.set(-1);
     }
 
     public void setIntakePos(double pos){

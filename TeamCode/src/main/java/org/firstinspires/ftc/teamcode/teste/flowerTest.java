@@ -24,9 +24,9 @@ public class flowerTest extends OpMode {
         if (gamepad1.dpadUpWasReleased()) pos += 0.05;
         if (gamepad1.dpadDownWasReleased()) pos -= 0.05;
 
-        pos = Math.max(0.0, Math.min(1.0, pos));
+        //pos = Math.max(0.0, Math.min(1.0, pos));
 
-        flower.setPosForFlower(1.0 - pos);
+        flower.setPosForFlower(pos);
 
         telemetry.addData("pos", pos);
         telemetry.addData("Flower servoPos", pos);

@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Subsystems;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
@@ -20,6 +21,8 @@ public class TurretSubsystem extends SubsystemBase {
         super();
 
         mPolen = hardwareMap.get(DcMotorEx.class, "FLYWHEELPOLEN");
+        mPolen.setDirection(DcMotorSimple.Direction.REVERSE);
+
 
         /*
         PIDFCoefficients pidfCoefficients =
@@ -40,7 +43,7 @@ public class TurretSubsystem extends SubsystemBase {
     }
 
     public void startPolenMotor() {
-        mPolen.setVelocity(4000);
+        mPolen.setVelocity(3000);
     }
 
     /*
@@ -51,7 +54,6 @@ public class TurretSubsystem extends SubsystemBase {
 
     public void startMotors() {
         startPolenMotor();
-
         // startNectarMotor();
     }
 

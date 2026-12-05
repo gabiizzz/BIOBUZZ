@@ -22,8 +22,15 @@ public class FlowerSubsystem extends SubsystemBase {
     }
 
     public void initPosition() {
-        flower.set(0.4);
+        flower.set(0);
     }
+
+    public void setPos(double pos){
+        flower.set(pos);
+    }
+
+    // 0 sus
+    //0.6 jos
 
     public void openFlower() {
         flower.set(0.95);

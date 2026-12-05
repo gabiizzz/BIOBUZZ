@@ -28,7 +28,7 @@ public class TeleOp extends CommandOpMode{
     //-------------------------------------------drive----------------------------------------------
     DriveSubsystem driveSubsystem;
     RobotCentric robotCentric;
-    //FieldCentric fieldCentric;
+//    FieldCentric fieldCentric;
     GamepadEx gmp1;
 
     //----------------------------------------subsistems--------------------------------------------
@@ -41,7 +41,7 @@ public class TeleOp extends CommandOpMode{
 
     boolean start= false, shooting=false;
 
-    double angle;
+    double angle, P=100 , F=10;
 
     @Override
     public void initialize(){
@@ -52,6 +52,7 @@ public class TeleOp extends CommandOpMode{
         turret = new TurretSubsystem(hardwareMap);
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, 0);
         gmp1= new GamepadEx(gamepad1);
+
         robotCentric= new RobotCentric(
                 driveSubsystem,
                 () -> -gmp1.getLeftX(),
@@ -59,12 +60,12 @@ public class TeleOp extends CommandOpMode{
                 gmp1::getRightX
         );
 
-//        /*fieldCentric= new FieldCentric(
+//        fieldCentric= new FieldCentric(
 //                driveSubsystem,
 //                gmp1::getLeftX,
 //                gmp1::getLeftY,
 //                gmp1::getRightX
-//        );*/
+//        );
         driveSubsystem.setDefaultCommand(robotCentric);
 //
         intake= new IntakeSubsystem(hardwareMap);
@@ -76,13 +77,17 @@ public class TeleOp extends CommandOpMode{
         //-------------------------------------------controls---------------------------------------
         gmp1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
                 .whenPressed(new ParallelCommandGroup(
-                        new InstantCommand(()-> stoppers.ALLOW()),
+                        new InstantCommand(()-> intake.spit()),
                         new InstantCommand(()-> shooting= true)
                 ))
                 .whenReleased(new ParallelCommandGroup(
-                        new InstantCommand(()-> stoppers.STOP()),
+                        new InstantCommand(()-> intake.stopIntake()),
                         new InstantCommand(()-> shooting= false)
                 ));
+
+//        gmp1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
+//                .whenPressed(new InstantCommand(()-> intake.spit()))
+//                .whenReleased(()-> new InstantCommand(()-> intake.stopIntake()));
 
         gmp1.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
                 .whenPressed(new ParallelCommandGroup(
@@ -102,13 +107,16 @@ public class TeleOp extends CommandOpMode{
                 )
         );
 
-        gmp1.getGamepadButton(GamepadKeys.Button.CIRCLE)
-                .toggleWhenPressed(
-                        new InstantCommand(() -> flower.openFlower()),
-                        new InstantCommand(() -> flower.closeFlower())
-                );
+//        gmp1.getGamepadButton(GamepadKeys.Button.CIRCLE)
+//                        .toggleWhenPressed(
+//                                new InstantCommand(()-> flower.setPos(0.6)),
+//                                new InstantCommand(()-> flower.setPos(0))
+//                        );
 
         driveSubsystem.pinpoint.resetPosAndIMU();
+
+//        PIDFCoefficients shooterCoef = new PIDFCoefficients(P, 0, 0, F);
+//        turret.mPolen.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, shooterCoef);
 
         telemetry.addData("Status", "INITIALIZED");
         telemetry.update();
@@ -119,11 +127,12 @@ public class TeleOp extends CommandOpMode{
         super.run();
         if(!start) {
             start = true;
-            schedule(new ParallelCommandGroup(
-                    new InstantCommand(() -> intake.setIntakePos(Constante.PUSH)),
-                    new InstantCommand(() -> stoppers.STOP()),
-                    new InstantCommand(() -> turret.startPolenMotor())
-            ));
+//            schedule(new ParallelCommandGroup(
+//                    new InstantCommand(() -> intake.setIntakePos(Constante.PUSH)),
+//                    new InstantCommand(() -> stoppers.STOP())
+//                    new InstantCommand(()-> flower.setPos(0))
+//            ));
+            schedule(new InstantCommand(()-> stoppers.STOP()));
 
         }
 
@@ -132,6 +141,9 @@ public class TeleOp extends CommandOpMode{
         } else{
             angle= Constante.TAKE;
         }
+//
+//        PIDFCoefficients shooterCoef = new PIDFCoefficients(P, 0, 0, F);
+//        turret.mPolen.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, shooterCoef);
 
 //        schedule(
 //                new InstantCommand(()-> turret.startPolenMotor())

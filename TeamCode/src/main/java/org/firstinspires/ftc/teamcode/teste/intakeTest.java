@@ -11,7 +11,7 @@ public class intakeTest extends OpMode{
 
     IntakeSubsystem intake;
 
-    double pos=0;
+    double pos=0.35;
     //double pos2=0;
 
     @Override
