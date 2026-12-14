@@ -21,10 +21,7 @@ public class IntakeSubsystem extends SubsystemBase{
         mIntake2.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
         mIntake2.setInverted(true);
 
-//        flower= hardwareMap.get(ServoEx.class, "FLOWER");
         intakeLeft= new ServoEx(hardwareMap, "INTLEFT");
-//        intakeRight= new ServoEx(hardwareMap, "INTRIGHT");
-//        intakeRight.setInverted(true);
     }
 
     public void take(){
@@ -41,7 +38,4 @@ public class IntakeSubsystem extends SubsystemBase{
         intakeLeft.set(pos);
     }
 
-//    public void setPosForFlower(double pos){
-//        flower.set(pos);
-//    }
 }

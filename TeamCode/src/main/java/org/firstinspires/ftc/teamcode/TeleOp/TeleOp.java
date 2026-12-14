@@ -17,7 +17,6 @@ import org.firstinspires.ftc.teamcode.Commands.RobotCentric;
 import org.firstinspires.ftc.teamcode.Subsystems.Constante;
 import org.firstinspires.ftc.teamcode.Subsystems.DriveSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
-import org.firstinspires.ftc.teamcode.Subsystems.LimelightSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.StopperSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.FlowerSubsystem;
@@ -33,8 +32,7 @@ public class TeleOp extends CommandOpMode{
 
     //----------------------------------------subsistems--------------------------------------------
     IntakeSubsystem intake;
-    StopperSubsystem stoppers;
-    LimelightSubsystem limelightServo;
+    StopperSubsystem stopper;
     TurretSubsystem turret;
     FlowerSubsystem flower;
     //----------------------------------------------------------------------------------------------
@@ -47,7 +45,7 @@ public class TeleOp extends CommandOpMode{
     public void initialize(){
 
         flower = new FlowerSubsystem(hardwareMap);
-        flower.initPosition();
+//        flower.initPosition();
         driveSubsystem= new DriveSubsystem(hardwareMap);
         turret = new TurretSubsystem(hardwareMap);
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, 0);
@@ -65,22 +63,21 @@ public class TeleOp extends CommandOpMode{
 //                gmp1::getLeftY,
 //                gmp1::getRightX
 //        );*/
+
         driveSubsystem.setDefaultCommand(robotCentric);
-//
         intake= new IntakeSubsystem(hardwareMap);
-        stoppers= new StopperSubsystem(hardwareMap);
-//        limelightServo= new LimelightSubsystem(hardwareMap);
+        stopper= new StopperSubsystem(hardwareMap);
 
 
 
         //-------------------------------------------controls---------------------------------------
         gmp1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
                 .whenPressed(new ParallelCommandGroup(
-                        new InstantCommand(()-> stoppers.ALLOW()),
+                        new InstantCommand(()-> stopper.ALLOW()),
                         new InstantCommand(()-> shooting= true)
                 ))
                 .whenReleased(new ParallelCommandGroup(
-                        new InstantCommand(()-> stoppers.STOP()),
+                        new InstantCommand(()-> stopper.STOP()),
                         new InstantCommand(()-> shooting= false)
                 ));
 
@@ -121,7 +118,7 @@ public class TeleOp extends CommandOpMode{
             start = true;
             schedule(new ParallelCommandGroup(
                     new InstantCommand(() -> intake.setIntakePos(Constante.PUSH)),
-                    new InstantCommand(() -> stoppers.STOP()),
+                    new InstantCommand(() -> stopper.STOP()),
                     new InstantCommand(() -> turret.startPolenMotor())
             ));
 
@@ -136,6 +133,7 @@ public class TeleOp extends CommandOpMode{
 //        schedule(
 //                new InstantCommand(()-> turret.startPolenMotor())
 //        );
+
         telemetry.addData("Target Velocity", 4000);
         telemetry.addData("Current Velocity", turret.getPolenVelocity());
         telemetry.addData("Velocity Error", turret.getVelocityError());

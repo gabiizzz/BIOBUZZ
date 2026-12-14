@@ -6,24 +6,19 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 public class StopperSubsystem extends SubsystemBase{
 
-    public ServoEx stpPolen, stpNectar;
+    public ServoEx stpPolen;
 
     public StopperSubsystem(HardwareMap hardwareMap){
         super();
 
         stpPolen= new ServoEx(hardwareMap, "STOPPERPOLEN");
-        stpNectar= new ServoEx(hardwareMap, "STOPPERNECTAR");
-
-        stpNectar.setInverted(true);
     }
 
     public void STOP(){
         stpPolen.set(Constante.polenSTOP);
-//        stpNectar.set(Constante.nectarSTOP);
     }
 
     public void ALLOW(){
         stpPolen.set(Constante.polenALLOW);
-//        stpNectar.set(Constante.nectarALLOW);
     }
 }
