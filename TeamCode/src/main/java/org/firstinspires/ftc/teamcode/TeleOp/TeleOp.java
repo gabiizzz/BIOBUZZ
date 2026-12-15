@@ -91,13 +91,13 @@ public class TeleOp extends CommandOpMode{
                         new InstantCommand(()-> intake.setIntakePos(Constante.PUSH))
                 ));
 
-        gmp1.getGamepadButton(GamepadKeys.Button.PS).whenPressed(
-                new SequentialCommandGroup(
-                        new InstantCommand(() -> driveSubsystem.resetPinpoint()),
-                        new WaitCommand(100),
-                        new InstantCommand(() -> driveSubsystem.pinpoint.resetPosAndIMU())
-                )
-        );
+       // gmp1.getGamepadButton(GamepadKeys.Button.PS).whenPressed(
+               // new SequentialCommandGroup(
+                        //new InstantCommand(() -> driveSubsystem.resetPinpoint()),
+                     //   new WaitCommand(100),
+                        //new InstantCommand(() -> driveSubsystem.pinpoint.resetPosAndIMU())
+               // )
+       // );
 
         gmp1.getGamepadButton(GamepadKeys.Button.CIRCLE)
                 .toggleWhenPressed(
@@ -105,7 +105,7 @@ public class TeleOp extends CommandOpMode{
                         new InstantCommand(() -> flower.closeFlower())
                 );
 
-        driveSubsystem.pinpoint.resetPosAndIMU();
+        //driveSubsystem.pinpoint.resetPosAndIMU();
 
         telemetry.addData("Status", "INITIALIZED");
         telemetry.update();
