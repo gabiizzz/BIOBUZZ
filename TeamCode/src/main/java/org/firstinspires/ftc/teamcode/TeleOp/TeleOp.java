@@ -123,7 +123,7 @@ public class TeleOp extends CommandOpMode{
         stopper.ALLOW();
         waitCommand(2000);
 //        Thread.sleep(2000);
-        intake.startIntake();
+        intake.shootingIntake();
         waitCommand(1250);
         turret.stopMotor();
         intake.stopIntake();

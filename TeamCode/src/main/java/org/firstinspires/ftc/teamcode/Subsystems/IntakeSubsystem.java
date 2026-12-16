@@ -19,12 +19,17 @@ public class IntakeSubsystem extends SubsystemBase{
 
         transfer = new Motor(hardwareMap, "TRANSFER");//transfer
         transfer.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
-        transfer.setInverted(false); //when true schimbat ca sa nu intra bile in trasfer
+        transfer.setInverted(false); //when true schimbat ca sa nu intra bile in trasfer(backwards)
 
         intakeLeft= new ServoEx(hardwareMap, "INTLEFT");
     }
 
     public void startIntake(){
+        mIntake.set(1);
+        transfer.set(-0.2);
+        intakeLeft.set(0.04);
+    }
+    public void shootingIntake(){
         mIntake.set(1);
         transfer.set(0.6);
         intakeLeft.set(0.04);
