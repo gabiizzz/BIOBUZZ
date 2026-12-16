@@ -12,6 +12,7 @@ public class StopperSubsystem extends SubsystemBase{
         super();
 
         stpPolen= new ServoEx(hardwareMap, "STOPPERPOLEN");
+        stpPolen.setInverted(true);
     }
 
     public void STOP(){

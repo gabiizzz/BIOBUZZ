@@ -7,8 +7,8 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 public class IntakeSubsystem extends SubsystemBase{
 
-    public Motor mIntake, mIntake2;
-    public ServoEx intakeLeft, intakeRight;
+    public Motor mIntake, transfer;
+    public ServoEx intakeLeft;
 
     public IntakeSubsystem(HardwareMap hardwareMap){
         super();
@@ -17,21 +17,21 @@ public class IntakeSubsystem extends SubsystemBase{
         mIntake.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
         mIntake.setInverted(true);
 
-        mIntake2= new Motor(hardwareMap, "INTAKE2");//transfer
-        mIntake2.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
-        mIntake2.setInverted(true);
+        transfer = new Motor(hardwareMap, "TRANSFER");//transfer
+        transfer.setZeroPowerBehavior(Motor.ZeroPowerBehavior.BRAKE);
+        transfer.setInverted(false);
 
         intakeLeft= new ServoEx(hardwareMap, "INTLEFT");
     }
 
-    public void take(){
+    public void startIntake(){
         mIntake.set(1);
-        mIntake2.set(1);
+        transfer.set(0.6);
     }
 
     public void stopIntake(){
         mIntake.set(0);
-        mIntake2.set(0);
+        transfer.set(0);
     }
 
     public void setIntakePos(double pos){

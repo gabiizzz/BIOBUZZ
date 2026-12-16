@@ -1,13 +1,14 @@
 
 package org.firstinspires.ftc.teamcode.teste;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@TeleOp(name = "testsasiuforreal")
+@TeleOp(group = "TESTE", name = "testsasiuforreal_teleop linear doar drive")
 public class testsasiuforreal extends LinearOpMode {
 
     private DcMotorEx frontLeft;

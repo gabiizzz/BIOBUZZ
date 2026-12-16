@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Subsystems.FlowerSubsystem;
 
-@TeleOp
+@TeleOp(group = "TESTE", name = "flower test")
 public class flowerTest extends OpMode {
 
     FlowerSubsystem flower;

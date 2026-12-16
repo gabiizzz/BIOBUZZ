@@ -6,7 +6,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import org.firstinspires.ftc.teamcode.Commands.RobotCentric;
 import org.firstinspires.ftc.teamcode.Subsystems.DriveSubsystem;
 
-@TeleOp
+@TeleOp(group = "TESTE", name = "teleop doar drive")
 public class driveTest2 extends CommandOpMode{
 //teleop dar fara celelalte subsisteme
     DriveSubsystem driveSubsystem;
@@ -19,8 +19,8 @@ public class driveTest2 extends CommandOpMode{
         gmp1= new GamepadEx(gamepad1);
         robotCentric= new RobotCentric(
                 driveSubsystem,
-                () -> -gmp1.getLeftX(),
-                gmp1::getLeftY,
+                () -> gmp1.getLeftX(),
+                () -> gmp1.getLeftY(),
                 gmp1::getRightX
         );
         driveSubsystem.setDefaultCommand(robotCentric);

@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.teste;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -12,6 +13,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "OldTeleOp", group = "TeleOp")
 @SuppressWarnings("unused")
+@Disabled
 public class OldTeleOpJustInCase extends OpMode{
     //-----------------------------------------hardware stuff---------------------------------------
     DcMotor frontLeft, frontRight, backLeft, backRight;

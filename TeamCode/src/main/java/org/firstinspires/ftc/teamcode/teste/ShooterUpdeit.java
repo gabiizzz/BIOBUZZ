@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@TeleOp(name = "Shooterupdeit")
+@TeleOp(group = "TESTE", name = "Shooterupdeit")
 public class ShooterUpdeit extends OpMode {
     DcMotorEx shooter;
     DcMotorEx shooter2;
@@ -21,10 +21,13 @@ public class ShooterUpdeit extends OpMode {
         shooter.setDirection(DcMotor.Direction.FORWARD);
         shooter2.setDirection(DcMotor.Direction.REVERSE);
         transfer.setDirection(DcMotor.Direction.FORWARD);
+
         shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         shooter2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
         shooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         shooter2.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
         telemetry.addLine("initialized");
         telemetry.update();
     }
@@ -36,6 +39,7 @@ public class ShooterUpdeit extends OpMode {
         if (gamepad1.dpadDownWasReleased()) {
             rpm-=100;
         }
+
         if (gamepad1.rightBumperWasPressed()) {
             shooter.setVelocity(rpm);
             shooter2.setVelocity(rpm);
@@ -47,6 +51,7 @@ public class ShooterUpdeit extends OpMode {
             shooter2.setVelocity(0);
             transfer.setPower(0);
         }
+
         telemetry.addData("RPM", rpm);
         telemetry.addData("Encoder Velocity", shooter.getVelocity());
         telemetry.update();

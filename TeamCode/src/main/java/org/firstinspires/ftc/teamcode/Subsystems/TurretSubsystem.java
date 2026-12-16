@@ -11,23 +11,33 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 public class TurretSubsystem extends SubsystemBase {
 
-    public DcMotorEx mPolen;
+    public DcMotorEx shooter, shooter2;
 
     public TurretSubsystem(HardwareMap hardwareMap) {
         super();
 
-        mPolen = hardwareMap.get(DcMotorEx.class, "FLYWHEELPOLEN");
+        shooter=hardwareMap.get(DcMotorEx.class, "SHOOTRIGHT");
+        shooter2=hardwareMap.get(DcMotorEx.class, "SHOOTLEFT");
+
+        shooter.setDirection(DcMotor.Direction.FORWARD);
+        shooter2.setDirection(DcMotor.Direction.REVERSE);
     }
 
-    public void startPolenMotor() {
-        mPolen.setVelocity(4000);
+    public void startMotor() {
+        shooter.setVelocity(1400);
+        shooter2.setVelocity(1400);
     }
 
-    public double getPolenVelocity() {
-        return mPolen.getVelocity();
+    public void stopMotor(){
+        shooter.setVelocity(0);
+        shooter2.setVelocity(0);
+    }
+
+    public double getPolenVelocity(){
+        return shooter.getVelocity();
     }
 
     public double getVelocityError() {
-        return 4000 - mPolen.getVelocity();
+        return 1400 - shooter.getVelocity();
     }
 }

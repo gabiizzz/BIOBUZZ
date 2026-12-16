@@ -12,7 +12,7 @@ import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 import org.firstinspires.ftc.robotcore.external.JavaUtil;
 
 //sensor test
-@TeleOp
+@TeleOp(group = "TESTE", name = "sensor test")
 @Disabled
 public class sensor extends OpMode{
     NormalizedColorSensor sensor;
