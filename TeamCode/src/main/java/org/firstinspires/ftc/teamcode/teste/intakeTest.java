@@ -26,9 +26,9 @@ public class intakeTest extends OpMode{
         else intake.transfer.set(0);
 
         if(gamepad1.dpadUpWasReleased())
-            pos+=0.05;
+            pos+=0.01;
         if(gamepad1.dpadDownWasReleased())
-            pos-=0.05;
+            pos-=0.01;
 
         intake.intakeLeft.set(pos);
 
