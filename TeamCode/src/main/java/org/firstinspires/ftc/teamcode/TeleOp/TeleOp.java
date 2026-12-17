@@ -131,6 +131,7 @@ public class TeleOp extends CommandOpMode{
 
         telemetry.addData("Target Velocity", 1350);
         telemetry.addData("Current Velocity", turret.shooter.getVelocity());
+        telemetry.addData("Current Velocity", turret.shooter2.getVelocity());
         telemetry.addData("Velocity Error", turret.getVelocityError());
 
         telemetry.addData(" ", " ");
