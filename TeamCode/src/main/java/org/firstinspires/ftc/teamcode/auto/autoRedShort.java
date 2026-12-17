@@ -1,0 +1,91 @@
+package org.firstinspires.ftc.teamcode.auto;
+
+import com.pedropathing.api.Paths;
+
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.seattlesolvers.solverslib.command.CommandOpMode;
+import com.seattlesolvers.solverslib.command.InstantCommand;
+import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
+import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
+import com.seattlesolvers.solverslib.command.WaitCommand;
+
+import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
+import org.firstinspires.ftc.teamcode.Subsystems.StopperSubsystem;
+import org.firstinspires.ftc.teamcode.Subsystems.TurretSubsystem;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+
+
+@Autonomous
+public class autoRedShort extends CommandOpMode{
+    private final PoseFactory poseFactory = PoseFactory.degrees();
+
+    private final Pose start = poseFactory.of(6.7093, 135.3848, 90);
+    private final Pose path1 = poseFactory.of(58.5, 130, 90); // TUNE Y (same as BlueLong)
+    private final Pose path1Control1 = poseFactory.of(38.5042, 110.7696, 0);
+    private final Pose point2Start = poseFactory.of(58.5, 130, 90); // TUNE Y (same as the other)
+    private final Pose point2 = poseFactory.of(9.4573, 116.6908, 180);
+
+    public Path path1() {
+        return Paths.curve(start, path1Control1, path1).constant(path1);
+    }
+
+    public Path path2() {
+        return Paths.line(point2Start, point2).linear(point2Start, point2);
+    }
+
+    Follower follower;
+    IntakeSubsystem intake;
+    TurretSubsystem turret;
+    StopperSubsystem stopper;
+
+
+
+    @Override
+    public void initialize() {
+        //      flower = new FlowerSubsystem(hardwareMap);
+        //      flower.initPosition();
+
+        follower = Constants.create(hardwareMap);
+        intake = new IntakeSubsystem(hardwareMap);
+        turret = new TurretSubsystem(hardwareMap);
+        stopper = new StopperSubsystem(hardwareMap);
+
+        follower.setPose(start);
+        stopper.STOP();
+
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(100, 0, 0, 10);
+        turret.shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+        turret.shooter2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+
+        // waitForStart(); // needs to be checked if ok; Gemini says it's wrong
+
+        schedule(
+                new SequentialCommandGroup(
+                        new InstantCommand(()-> follower.follow(path1())),
+                        // wait for tip
+                        new WaitCommand(7000),
+                        // shoot
+                        new InstantCommand(()-> turret.startMotor()),
+                        new InstantCommand(()-> stopper.ALLOW()),
+                        new WaitCommand(2000),
+                        new InstantCommand(()-> intake.shootingIntake()),
+                        new WaitCommand(1250),
+
+                        // stop
+                        new ParallelCommandGroup(
+                                new InstantCommand(()-> intake.stopIntake()),
+                                new InstantCommand(()-> stopper.STOP()),
+                                new InstantCommand(()-> turret.stopMotor())
+                        ),
+                        // park
+                        new InstantCommand(()-> follower.follow(path2()))
+                )
+        );
+    }
+}
