@@ -5,6 +5,6 @@ public class Constante{
     public static double polenSTOP= 0.47
                         ,polenALLOW= 0.56;
 
-    public static double TAKE=0
-                        ,PUSH=0;
+    public static double intakeLASATJOS= 0.04
+                        ,intakeSUS= 0.15;
 }

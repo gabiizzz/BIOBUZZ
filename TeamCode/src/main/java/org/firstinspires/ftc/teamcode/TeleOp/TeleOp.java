@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.TeleOp;
 
-import static android.os.Build.VERSION_CODES.P;
-
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -10,7 +8,6 @@ import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
-
 import org.firstinspires.ftc.teamcode.Commands.RobotCentric;
 import org.firstinspires.ftc.teamcode.Subsystems.DriveSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
@@ -30,14 +27,14 @@ public class TeleOp extends CommandOpMode{
     IntakeSubsystem intake;
     StopperSubsystem stopper;
     TurretSubsystem turret;
+
 //    FlowerSubsystem flower;
     //----------------------------------------------------------------------------------------------
     private ElapsedTime timer;
 
-    boolean start= false, shooting=false;
-
-    double angle;
+    boolean start= false;
     double P=100, F=10;
+    String shoot;
 
     @Override
     public void initialize(){
@@ -66,30 +63,16 @@ public class TeleOp extends CommandOpMode{
 
         turret.shooter.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         turret.shooter2.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        turret.shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+        turret.shooter2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
         timer= new ElapsedTime();
 
         //-------------------------------------------controls---------------------------------------
 
-//        gmp1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
-//                .whenPressed(new ParallelCommandGroup(
-//                        new InstantCommand(()-> stopper.ALLOW()),
-//                        new InstantCommand(()-> shooting= true)
-//                ))
-//                .whenReleased(new ParallelCommandGroup(
-//                        new InstantCommand(()-> stopper.STOP()),
-//                        new InstantCommand(()-> shooting= false)
-//                ));
-
         gmp1.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
-                .whenPressed(new ParallelCommandGroup(
-                        new InstantCommand(()-> intake.startIntake())/*,
-                        new InstantCommand(()-> intake.setIntakePos(angle))*/
-                ))
-                .whenReleased(new ParallelCommandGroup(
-                        new InstantCommand(()-> intake.stopIntake())/*,
-                        new InstantCommand(()-> intake.setIntakePos(Constante.PUSH))*/
-                ));
+                .whenPressed(new InstantCommand(()-> intake.startIntake()))
+                .whenReleased(new InstantCommand(()-> intake.stopIntake()));
 
        // gmp1.getGamepadButton(GamepadKeys.Button.PS).whenPressed(
                // new SequentialCommandGroup(
@@ -122,7 +105,6 @@ public class TeleOp extends CommandOpMode{
         turret.startMotor();
         stopper.ALLOW();
         waitCommand(2000);
-//        Thread.sleep(2000);
         intake.shootingIntake();
         waitCommand(1250);
         turret.stopMotor();
@@ -133,21 +115,11 @@ public class TeleOp extends CommandOpMode{
     @Override
     public void run(){
         super.run();
+
         if(!start) {
             start = true;
-            schedule(new ParallelCommandGroup(
-//                    new InstantCommand(() -> intake.setIntakePos(Constante.PUSH)),
-                    new InstantCommand(() -> stopper.STOP())
-//                    new InstantCommand(() -> turret.startMotor())
-            ));
-
+            schedule(new InstantCommand(()-> stopper.STOP()));
         }
-
-        /*if(shooting){
-            angle= Constante.PUSH;
-        } else{
-            angle= Constante.TAKE;
-        }*/
 
         if(gamepad1.leftBumperWasReleased() && !t.isAlive()){
             t.start();
@@ -157,17 +129,18 @@ public class TeleOp extends CommandOpMode{
 
         telemetry.addData(" ", " ");
 
-        telemetry.addData("Target Velocity", 1400);
+        telemetry.addData("Target Velocity", 1350);
         telemetry.addData("Current Velocity", turret.shooter.getVelocity());
         telemetry.addData("Velocity Error", turret.getVelocityError());
 
         telemetry.addData(" ", " ");
 
-        telemetry.addData("thread(shoot)", t.isAlive());
-
-//        telemetry.addData("Target Velocity", 4000);
-//        telemetry.addData("Current Velocity", turret.getPolenVelocity());
-//        telemetry.addData("Velocity Error", turret.getVelocityError());
+        if(t.isAlive()){
+            shoot= "mmmm POLEN:3";
+        } else{
+            shoot= "nu:(";
+        }
+        telemetry.addData("Shooting", shoot);
 
         telemetry.update();
     }

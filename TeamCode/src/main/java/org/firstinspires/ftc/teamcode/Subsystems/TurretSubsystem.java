@@ -14,7 +14,7 @@ public class TurretSubsystem extends SubsystemBase {
 
     public DcMotorEx shooter, shooter2;
     public Servo adjust;
-    public double adjustPosition = 0.30;
+    public double adjustPosition = 0.32;
 
     public TurretSubsystem(HardwareMap hardwareMap) {
         super();
@@ -31,7 +31,6 @@ public class TurretSubsystem extends SubsystemBase {
     public void startMotor() {
         shooter.setVelocity(1350);
         shooter2.setVelocity(1350);
-
     }
 
     public void stopMotor(){

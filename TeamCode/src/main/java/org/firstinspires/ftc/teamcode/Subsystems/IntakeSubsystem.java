@@ -22,27 +22,23 @@ public class IntakeSubsystem extends SubsystemBase{
         transfer.setInverted(false); //when true schimbat ca sa nu intra bile in trasfer(backwards)
 
         intakeLeft= new ServoEx(hardwareMap, "INTLEFT");
+        intakeLeft.set(Constante.intakeSUS);
     }
 
     public void startIntake(){
         mIntake.set(1);
         transfer.set(-0.2);
-        intakeLeft.set(0.04);
+        intakeLeft.set(Constante.intakeLASATJOS);
     }
     public void shootingIntake(){
         mIntake.set(1);
         transfer.set(0.6);
-        intakeLeft.set(0.04);
+        intakeLeft.set(Constante.intakeLASATJOS);
     }
 
     public void stopIntake(){
         mIntake.set(0);
         transfer.set(0);
-        intakeLeft.set(0.15);
+        intakeLeft.set(Constante.intakeSUS);
     }
-
-    public void setIntakePos(double pos){
-        intakeLeft.set(pos);
-    }
-
 }
