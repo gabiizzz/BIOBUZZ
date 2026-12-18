@@ -33,7 +33,7 @@ public class IntakeSubsystem extends SubsystemBase{
     public void shootingIntake(){
         mIntake.set(1);
         transfer.set(0.6);
-        intakeLeft.set(Constante.intakeLASATJOS);
+        intakeLeft.set(Constante.intakeSUS);
     }
 
     public void stopIntake(){

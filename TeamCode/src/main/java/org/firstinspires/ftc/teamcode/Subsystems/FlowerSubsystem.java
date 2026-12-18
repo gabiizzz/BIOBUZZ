@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.Subsystems;
 
+import static org.firstinspires.ftc.teamcode.Subsystems.Constante.downFlower;
+import static org.firstinspires.ftc.teamcode.Subsystems.Constante.upflower;
+
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
@@ -26,10 +29,10 @@ public class FlowerSubsystem extends SubsystemBase {
     }
 
     public void openFlower() {
-        flower.set(0.95);
+        flower.set(downFlower);
     }
 
     public void closeFlower() {
-        flower.set(0.4);
+        flower.set(upflower);
     }
 }

@@ -35,7 +35,7 @@ public class TeleOp extends CommandOpMode{
     StopperSubsystem stopper;
     TurretSubsystem turret;
 
-    //    FlowerSubsystem flower;
+    FlowerSubsystem flower;
     //----------------------------------------------------------------------------------------------
     private ElapsedTime timer;
 
@@ -46,8 +46,8 @@ public class TeleOp extends CommandOpMode{
     @Override
     public void initialize(){
 
-//        flower = new FlowerSubsystem(hardwareMap);
-//        flower.initPosition();
+        flower = new FlowerSubsystem(hardwareMap);
+        flower.initPosition();
 
         turret = new TurretSubsystem(hardwareMap);
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
@@ -60,14 +60,8 @@ public class TeleOp extends CommandOpMode{
                 gmp1::getLeftY,
                 gmp1::getRightX
         );
-        fieldCentric = new FieldCentric(
-                driveSubsystem,
-                gmp1::getLeftX,
-                gmp1::getLeftY,
-                gmp1::getRightX
-        );
         //driveSubsystem.setDefaultCommand(robotCentric);
-        driveSubsystem.setDefaultCommand(fieldCentric);
+        driveSubsystem.setDefaultCommand(robotCentric);
         driveSubsystem.resetPinpoint();
 
         intake= new IntakeSubsystem(hardwareMap);
@@ -105,6 +99,12 @@ public class TeleOp extends CommandOpMode{
                                 new InstantCommand(() -> driveSubsystem.pinpoint.resetPosAndIMU())
                         )
                 );
+        gmp1.getGamepadButton(GamepadKeys.Button.CIRCLE)
+                .toggleWhenPressed(
+                        new InstantCommand(() -> flower.openFlower()),
+                        new InstantCommand(() -> flower.closeFlower())
+                );
+        
 
         driveSubsystem.resetPinpoint();
         driveSubsystem.pinpoint.update();
