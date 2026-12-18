@@ -6,8 +6,13 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import com.seattlesolvers.solverslib.command.CommandOpMode;
 import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.ParallelCommandGroup;
+import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
+import com.seattlesolvers.solverslib.command.WaitCommand;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Commands.RobotCentric;
 import org.firstinspires.ftc.teamcode.Subsystems.DriveSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
@@ -70,17 +75,23 @@ public class TeleOp extends CommandOpMode{
 
         //-------------------------------------------controls---------------------------------------
 
+        //if fara thread, uncomment
+//        gmp1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
+//                .whenPressed(new InstantCommand(()-> stopper.ALLOW()))
+//                .whenReleased(new InstantCommand(()-> stopper.STOP()));
+
         gmp1.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
                 .whenPressed(new InstantCommand(()-> intake.startIntake()))
                 .whenReleased(new InstantCommand(()-> intake.stopIntake()));
 
-       // gmp1.getGamepadButton(GamepadKeys.Button.PS).whenPressed(
-               // new SequentialCommandGroup(
-                        //new InstantCommand(() -> driveSubsystem.resetPinpoint()),
-                     //   new WaitCommand(100),
-                        //new InstantCommand(() -> driveSubsystem.pinpoint.resetPosAndIMU())
-               // )
-       // );
+        gmp1.getGamepadButton(GamepadKeys.Button.PS)
+                .whenPressed(
+                        new SequentialCommandGroup(
+                        new InstantCommand(() -> driveSubsystem.resetPINPOIN()),
+                        new WaitCommand(100),
+                        new InstantCommand(() -> driveSubsystem.pinpoint.resetPosAndIMU())
+                )
+        );
 
 //        gmp1.getGamepadButton(GamepadKeys.Button.CIRCLE)
 //                .toggleWhenPressed(
@@ -88,7 +99,8 @@ public class TeleOp extends CommandOpMode{
 //                        new InstantCommand(() -> flower.closeFlower())
 //                );
 
-        //driveSubsystem.pinpoint.resetPosAndIMU();
+        driveSubsystem.resetPINPOIN();
+        driveSubsystem.pinpoint.update();
 
         telemetry.addData("Status", "INITIALIZED");
         telemetry.update();
@@ -100,6 +112,7 @@ public class TeleOp extends CommandOpMode{
         timer.reset();
     }
 
+    //if shooter continuu, comment
     Thread t = new Thread(() -> {
 
         turret.startMotor();
@@ -118,9 +131,13 @@ public class TeleOp extends CommandOpMode{
 
         if(!start) {
             start = true;
-            schedule(new InstantCommand(()-> stopper.STOP()));
+            schedule(new ParallelCommandGroup(
+                    new InstantCommand(()-> stopper.STOP())
+//                    ,new InstantCommand(()-> turret.startMotor()) //if shooter continuu
+            ));
         }
 
+        //if fara thread, uncomment
         if(gamepad1.leftBumperWasReleased() && !t.isAlive()){
             t.start();
         }
@@ -136,12 +153,17 @@ public class TeleOp extends CommandOpMode{
 
         telemetry.addData(" ", " ");
 
+        //if fara thread, uncomment
         if(t.isAlive()){
             shoot= "mmmm POLEN:3";
         } else{
             shoot= "nu:(";
         }
         telemetry.addData("Shooting", shoot);
+
+        telemetry.addData("angle: ",driveSubsystem.pinpoint.getHeading(AngleUnit.DEGREES));
+        telemetry.addData("X: ",driveSubsystem.pinpoint.getEncoderX());
+        telemetry.addData("Y: ",driveSubsystem.pinpoint.getEncoderY());
 
         telemetry.update();
     }
