@@ -17,11 +17,13 @@ public class DriveSubsystem extends SubsystemBase{
         super();
 
         pinpoint= hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
-        //pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.REVERSED, GoBildaPinpointDriver.EncoderDirection.FORWARD);
+        pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.REVERSED, GoBildaPinpointDriver.EncoderDirection.FORWARD);
        // pinpoint.setOffsets(0, 0, DistanceUnit.INCH);
 
         pinpoint.resetPosAndIMU();
         pinpoint.recalibrateIMU();
+        pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.REVERSED, GoBildaPinpointDriver.EncoderDirection.FORWARD);
+
 
         fl= new Motor(hardwareMap, "FL");
         fr= new Motor(hardwareMap, "FR");

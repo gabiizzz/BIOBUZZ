@@ -24,7 +24,7 @@ public class FieldCentric extends CommandBase {
 
     @Override
     public void execute(){
-        //driveSubsystem.pinpoint.update();
-        //driveSubsystem.driveFieldCentric(strafeSpeed.get(), forwardSpeed.get(), turnSpeed.get(), driveSubsystem.pinpoint.getHeading(AngleUnit.DEGREES));
+        driveSubsystem.pinpoint.update();
+        driveSubsystem.driveFieldCentric(strafeSpeed.get(), forwardSpeed.get(), turnSpeed.get(), driveSubsystem.pinpoint.getHeading(AngleUnit.DEGREES));
     }
 }

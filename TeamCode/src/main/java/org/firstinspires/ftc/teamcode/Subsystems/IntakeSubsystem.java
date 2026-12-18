@@ -41,4 +41,10 @@ public class IntakeSubsystem extends SubsystemBase{
         transfer.set(0);
         intakeLeft.set(Constante.intakeSUS);
     }
+    public void spitIntake(){
+        mIntake.set(-1);
+        transfer.set(0);
+        intakeLeft.set(Constante.intakeSUS);
+    }
+
 }
