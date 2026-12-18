@@ -88,4 +88,10 @@ public class autoBlueShort extends CommandOpMode{
                 )
         );
     }
+    @Override
+    public void run() {
+        super.run();
+        follower.update();
+        telemetry.update();
+    }
 }

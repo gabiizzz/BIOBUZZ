@@ -80,4 +80,10 @@ public class autoBlueLong extends CommandOpMode{
                 )
         );
     }
+    @Override
+    public void run() {
+        super.run();
+        follower.update();
+        telemetry.update();
+    }
 }

@@ -87,5 +87,12 @@ public class autoRedShort extends CommandOpMode{
                         new InstantCommand(()-> follower.follow(path2()))
                 )
         );
+
+    }
+    @Override
+    public void run() {
+        super.run();
+        follower.update();
+        telemetry.update();
     }
 }
