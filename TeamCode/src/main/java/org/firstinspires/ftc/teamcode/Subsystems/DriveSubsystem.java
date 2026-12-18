@@ -39,10 +39,7 @@ public class DriveSubsystem extends SubsystemBase{
         this.mecanum= new MecanumDrive(false, fl, fr, bl, br);
     }
 
-    public void resetPINPOIN(){
-        pinpoint.resetPosAndIMU();
-        pinpoint.recalibrateIMU();
-    }
+
 
     //------------------------------------------drive-----------------------------------------------
     public void driveRobotCentric(double strafeS, double forwardS, double turnS){
@@ -51,5 +48,9 @@ public class DriveSubsystem extends SubsystemBase{
 
     public void driveFieldCentric(double strafeS, double forwardS, double turnS, double angles){
         mecanum.driveFieldCentric(strafeS, forwardS, turnS, angles, false);
+    }
+    public void resetPinpoint(){
+        pinpoint.resetPosAndIMU();
+        pinpoint.recalibrateIMU();
     }
 }

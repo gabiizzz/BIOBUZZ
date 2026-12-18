@@ -13,6 +13,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.teamcode.Commands.FieldCentric;
 import org.firstinspires.ftc.teamcode.Commands.RobotCentric;
 import org.firstinspires.ftc.teamcode.Subsystems.DriveSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
@@ -26,6 +27,7 @@ public class TeleOp extends CommandOpMode{
     //-------------------------------------------drive----------------------------------------------
     DriveSubsystem driveSubsystem;
     RobotCentric robotCentric;
+    FieldCentric fieldCentric;
     GamepadEx gmp1;
 
     //----------------------------------------subsistems--------------------------------------------
@@ -33,7 +35,7 @@ public class TeleOp extends CommandOpMode{
     StopperSubsystem stopper;
     TurretSubsystem turret;
 
-//    FlowerSubsystem flower;
+    //    FlowerSubsystem flower;
     //----------------------------------------------------------------------------------------------
     private ElapsedTime timer;
 
@@ -58,8 +60,16 @@ public class TeleOp extends CommandOpMode{
                 gmp1::getLeftY,
                 gmp1::getRightX
         );
+        fieldCentric = new FieldCentric(
+                driveSubsystem,
+                gmp1::getLeftX,
+                gmp1::getLeftY,
+                gmp1::getRightX
+        );
+        //driveSubsystem.setDefaultCommand(robotCentric);
+        driveSubsystem.setDefaultCommand(fieldCentric);
+        driveSubsystem.resetPinpoint();
 
-        driveSubsystem.setDefaultCommand(robotCentric);
         intake= new IntakeSubsystem(hardwareMap);
         stopper= new StopperSubsystem(hardwareMap);
 
@@ -90,13 +100,13 @@ public class TeleOp extends CommandOpMode{
         gmp1.getGamepadButton(GamepadKeys.Button.PS)
                 .whenPressed(
                         new SequentialCommandGroup(
-                                new InstantCommand(() -> driveSubsystem.resetPINPOIN()),
+                                new InstantCommand(() -> driveSubsystem.resetPinpoint()),
                                 new WaitCommand(100),
                                 new InstantCommand(() -> driveSubsystem.pinpoint.resetPosAndIMU())
                         )
                 );
 
-        driveSubsystem.resetPINPOIN();
+        driveSubsystem.resetPinpoint();
         driveSubsystem.pinpoint.update();
 
         telemetry.addData("Status", "INITIALIZED");

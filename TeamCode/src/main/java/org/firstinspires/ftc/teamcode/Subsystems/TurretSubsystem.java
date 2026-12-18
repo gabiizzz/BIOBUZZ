@@ -29,8 +29,8 @@ public class TurretSubsystem extends SubsystemBase {
     }
 
     public void startMotor() {
-        shooter.setVelocity(1350);
-        shooter2.setVelocity(1350);
+        shooter.setVelocity(1400);
+        shooter2.setVelocity(1400);
     }
 
     public void stopMotor(){
