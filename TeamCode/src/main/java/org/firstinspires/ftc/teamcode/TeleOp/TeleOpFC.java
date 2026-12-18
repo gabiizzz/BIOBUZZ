@@ -25,7 +25,6 @@ public class TeleOpFC extends CommandOpMode{
 
     //-------------------------------------------drive----------------------------------------------
     DriveSubsystem driveSubsystem;
-    RobotCentric robotCentric;
     FieldCentric fieldCentric;
     GamepadEx gmp1;
 
@@ -119,7 +118,7 @@ public class TeleOpFC extends CommandOpMode{
 
         if(!start) {
             start = true;
-            schedule(new ParallelCommandGroup(new InstantCommand(()-> stopper.STOP())));
+        schedule(new ParallelCommandGroup(new InstantCommand(()-> stopper.STOP())));
         }
 
         driveSubsystem.pinpoint.update();

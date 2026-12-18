@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.auto;
+package org.firstinspires.ftc.teamcode.deprecated_Auto;
 
 import com.pedropathing.api.Paths;
 
@@ -24,10 +24,10 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous
 @Disabled
-public class autoRedLong extends CommandOpMode{
+public class autoBlueLong extends CommandOpMode{
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(58.5, 10, -90); // TUNE Y (same as blueShort)
+    private final Pose start = poseFactory.of(58.5, 10, -90); // TUNE Y (same as RedShort)
     private final Pose point1 = poseFactory.of(8.0556, 97.0908, 180);
     private final Pose point1Control1 = poseFactory.of(22.7364, 19.0586, 0);
     private final Pose point1Control2 = poseFactory.of(44.7258, 103.519, 0);

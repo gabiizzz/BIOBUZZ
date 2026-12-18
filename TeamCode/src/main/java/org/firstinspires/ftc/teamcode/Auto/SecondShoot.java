@@ -1,7 +1,6 @@
-package org.firstinspires.ftc.teamcode.auto;
+package org.firstinspires.ftc.teamcode.Auto;
 
 import com.pedropathing.api.Paths;
-
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -20,32 +19,34 @@ import org.firstinspires.ftc.teamcode.Subsystems.StopperSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.TurretSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+/*
 
-@Autonomous
-public class autoBlueLong extends CommandOpMode{
-    private final PoseFactory poseFactory = PoseFactory.degrees();
+            AUTONOMIE CARE MERGE IN CAZUL IN CARE INCEPETI DIN PARTEA UNDE TREBUIE SA ASTEPTATI
+            MERGE SI PE ROSU SI PE ALBASTRU PT CA E MIRRORED TERENUL
 
-    private final Pose start = poseFactory.of(58.5, 10, -90); // TUNE Y (same as RedShort)
-    private final Pose point1 = poseFactory.of(8.0556, 97.0908, 180);
-    private final Pose point1Control1 = poseFactory.of(22.7364, 19.0586, 0);
-    private final Pose point1Control2 = poseFactory.of(44.7258, 103.519, 0);
+*/
 
-    public Path path1() {
-        return Paths.curve(start, point1Control1, point1Control2, point1).linear(start, point1);
-    }
-
+@Autonomous(group = "AUTO", name = "SHOOT_SECOND")
+public class SecondShoot extends CommandOpMode {
+    // -------------------------------------SUBSYSTEMS--------------------------------------------------
     Follower follower;
     IntakeSubsystem intake;
     TurretSubsystem turret;
     StopperSubsystem stopper;
 
+    // ---------------------------------------POSES-----------------------------------------------------
+    private final PoseFactory poseFactory = PoseFactory.degrees();
 
+    private final Pose start = poseFactory.of(78.1898, 6.7136, 270);
+    private final Pose park = poseFactory.of(100, 35, 180);
+    // -------------------------------------------------------------------------------------------------
+    public Path Park() {
+        return Paths.line(start, park).linear(start, park);
+    }
+// -------------------------------------------------------------------------------------------------
 
     @Override
     public void initialize() {
-        //      flower = new FlowerSubsystem(hardwareMap);
-        //      flower.initPosition();
-
         follower = Constants.create(hardwareMap);
         intake = new IntakeSubsystem(hardwareMap);
         turret = new TurretSubsystem(hardwareMap);
@@ -58,28 +59,26 @@ public class autoBlueLong extends CommandOpMode{
         turret.shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         turret.shooter2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
-        // waitForStart(); // needs to be checked if ok; Gemini says it's wrong
-
         schedule(
                 new SequentialCommandGroup(
-                        // shoot
                         new InstantCommand(()-> turret.startMotor()),
+                        new WaitCommand(8000),
+                        //new InstantCommand(()-> follower.follow(path1())),
                         new InstantCommand(()-> stopper.ALLOW()),
-                        new WaitCommand(2000),
-                        new InstantCommand(()-> intake.shootingIntake()),
-                        new WaitCommand(1250),
-
-                        // stop
+                        new WaitCommand(800),
+                        new InstantCommand(()-> intake.startIntake()),
+                        new WaitCommand(3000),
+                        new InstantCommand(()-> stopper.STOP()),
+                        new InstantCommand(()-> follower.follow(Park())),
+                        new WaitCommand(500),
                         new ParallelCommandGroup(
-                                new InstantCommand(()-> intake.stopIntake()),
                                 new InstantCommand(()-> stopper.STOP()),
-                                new InstantCommand(()-> turret.stopMotor())
-                        ),
-                        // park
-                        new InstantCommand(()-> follower.follow(path1()))
+                                new InstantCommand(()-> intake.stopIntake())
+                        )
                 )
         );
     }
+
     @Override
     public void run() {
         super.run();
