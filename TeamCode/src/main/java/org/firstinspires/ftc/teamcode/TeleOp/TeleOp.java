@@ -71,7 +71,6 @@ public class TeleOp extends CommandOpMode{
         turret.shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         turret.shooter2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
-        timer= new ElapsedTime();
 
         //-------------------------------------------controls---------------------------------------
 
@@ -84,20 +83,18 @@ public class TeleOp extends CommandOpMode{
                 .whenPressed(new InstantCommand(()-> intake.startIntake()))
                 .whenReleased(new InstantCommand(()-> intake.stopIntake()));
 
+        gmp1.getGamepadButton(GamepadKeys.Button.LEFT_BUMPER)
+                .whenPressed(new InstantCommand(()-> stopper.ALLOW()))
+                .whenReleased(new InstantCommand(()-> stopper.STOP()));
+
         gmp1.getGamepadButton(GamepadKeys.Button.PS)
                 .whenPressed(
                         new SequentialCommandGroup(
-                        new InstantCommand(() -> driveSubsystem.resetPINPOIN()),
-                        new WaitCommand(100),
-                        new InstantCommand(() -> driveSubsystem.pinpoint.resetPosAndIMU())
-                )
-        );
-
-//        gmp1.getGamepadButton(GamepadKeys.Button.CIRCLE)
-//                .toggleWhenPressed(
-//                        new InstantCommand(() -> flower.openFlower()),
-//                        new InstantCommand(() -> flower.closeFlower())
-//                );
+                                new InstantCommand(() -> driveSubsystem.resetPINPOIN()),
+                                new WaitCommand(100),
+                                new InstantCommand(() -> driveSubsystem.pinpoint.resetPosAndIMU())
+                        )
+                );
 
         driveSubsystem.resetPINPOIN();
         driveSubsystem.pinpoint.update();
@@ -106,24 +103,20 @@ public class TeleOp extends CommandOpMode{
         telemetry.update();
     }
 
-    public void waitCommand(double millis){
-        timer.reset();
-        while(timer.milliseconds() < millis);
-        timer.reset();
-    }
+
 
     //if shooter continuu, comment
-    Thread t = new Thread(() -> {
-
-        turret.startMotor();
-        stopper.ALLOW();
-        waitCommand(2000);
-        intake.shootingIntake();
-        waitCommand(1250);
-        turret.stopMotor();
-        intake.stopIntake();
-        stopper.STOP();
-    });
+//    Thread t = new Thread(() -> {
+//
+//        turret.startMotor();
+//        stopper.ALLOW();
+//        waitCommand(2000);
+//        intake.shootingIntake();
+//        waitCommand(1250);
+//        turret.stopMotor();
+//        intake.stopIntake();
+//        stopper.STOP();
+//    });
 
     @Override
     public void run(){
@@ -131,40 +124,42 @@ public class TeleOp extends CommandOpMode{
 
         if(!start) {
             start = true;
-            schedule(new ParallelCommandGroup(
-                    new InstantCommand(()-> stopper.STOP())
-//                    ,new InstantCommand(()-> turret.startMotor()) //if shooter continuu
-            ));
+            schedule(new ParallelCommandGroup(new InstantCommand(()-> stopper.STOP())));
         }
+
+        schedule(
+                new InstantCommand(()-> turret.startMotor())
+        );
+
 
         //if fara thread, uncomment
-        if(gamepad1.leftBumperWasReleased() && !t.isAlive()){
-            t.start();
-        }
+//        if(gamepad1.leftBumperWasReleased() && !t.isAlive()){
+//            t.start();
+//        }
 
-        telemetry.addData("random", "mergi pls, chiar daca nu ai picioare");
-
-        telemetry.addData(" ", " ");
-
-        telemetry.addData("Target Velocity", 1350);
-        telemetry.addData("Current Velocity", turret.shooter.getVelocity());
-        telemetry.addData("Current Velocity", turret.shooter2.getVelocity());
-        telemetry.addData("Velocity Error", turret.getVelocityError());
-
-        telemetry.addData(" ", " ");
+//        telemetry.addData("random", "mergi pls, chiar daca nu ai picioare");
+//
+//        telemetry.addData(" ", " ");
+//
+//        telemetry.addData("Target Velocity", 1350);
+//        telemetry.addData("Current Velocity", turret.shooter.getVelocity());
+//        telemetry.addData("Current Velocity", turret.shooter2.getVelocity());
+//        telemetry.addData("Velocity Error", turret.getVelocityError());
+//
+//        telemetry.addData(" ", " ");
 
         //if fara thread, uncomment
-        if(t.isAlive()){
-            shoot= "mmmm POLEN:3";
-        } else{
-            shoot= "nu:(";
-        }
-        telemetry.addData("Shooting", shoot);
-
-        telemetry.addData("angle: ",driveSubsystem.pinpoint.getHeading(AngleUnit.DEGREES));
-        telemetry.addData("X: ",driveSubsystem.pinpoint.getEncoderX());
-        telemetry.addData("Y: ",driveSubsystem.pinpoint.getEncoderY());
-
-        telemetry.update();
+//        if(t.isAlive()){
+//            shoot= "mmmm POLEN:3";
+//        } else{
+//            shoot= "nu:(";
+//        }
+//        telemetry.addData("Shooting", shoot);
+//
+//        telemetry.addData("angle: ",driveSubsystem.pinpoint.getHeading(AngleUnit.DEGREES));
+//        telemetry.addData("X: ",driveSubsystem.pinpoint.getEncoderX());
+//        telemetry.addData("Y: ",driveSubsystem.pinpoint.getEncoderY());
+//
+//        telemetry.update();
     }
 }
