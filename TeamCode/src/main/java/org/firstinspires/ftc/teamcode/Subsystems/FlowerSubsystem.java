@@ -17,6 +17,7 @@ public class FlowerSubsystem extends SubsystemBase {
         super();
 
         flower = new ServoEx(hardwareMap, "FLOWER");
+        flower.setInverted(true);
 
     }
 
@@ -25,7 +26,7 @@ public class FlowerSubsystem extends SubsystemBase {
     }
 
     public void initPosition() {
-        flower.set(0.4);
+        flower.set(upflower);
     }
 
     public void openFlower() {

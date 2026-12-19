@@ -16,6 +16,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.Commands.FieldCentric;
 import org.firstinspires.ftc.teamcode.Commands.RobotCentric;
 import org.firstinspires.ftc.teamcode.Subsystems.DriveSubsystem;
+import org.firstinspires.ftc.teamcode.Subsystems.FlowerSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.StopperSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.TurretSubsystem;
@@ -33,7 +34,7 @@ public class TeleOpFC extends CommandOpMode{
     StopperSubsystem stopper;
     TurretSubsystem turret;
 
-    //    FlowerSubsystem flower;
+    FlowerSubsystem flower;
     //----------------------------------------------------------------------------------------------
 
     boolean start= false;
@@ -68,6 +69,7 @@ public class TeleOpFC extends CommandOpMode{
 
         intake= new IntakeSubsystem(hardwareMap);
         stopper= new StopperSubsystem(hardwareMap);
+        flower= new FlowerSubsystem(hardwareMap);
 
         turret.shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         turret.shooter2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -99,11 +101,11 @@ public class TeleOpFC extends CommandOpMode{
                                 new InstantCommand(() -> driveSubsystem.pinpoint.resetPosAndIMU())
                         )
                 );
-//        gmp1.getGamepadButton(GamepadKeys.Button.CIRCLE)
-//                .toggleWhenPressed(
-//                        new InstantCommand(() -> flower.openFlower()),
-//                        new InstantCommand(() -> flower.closeFlower())
-//                );
+        gmp1.getGamepadButton(GamepadKeys.Button.CIRCLE)
+                .toggleWhenPressed(
+                        new InstantCommand(() -> flower.openFlower()),
+                        new InstantCommand(() -> flower.closeFlower())
+                );
 
 
         driveSubsystem.pinpoint.resetPosAndIMU();
